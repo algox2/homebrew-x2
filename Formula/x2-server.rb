@@ -4,10 +4,10 @@
 class X2Server < Formula
   desc "AlgoX2 streaming data platform: server binaries"
   homepage "https://algox2.com"
-  url "https://github.com/algox2/x2sdk/releases/download/v0.2.8/x2-server-0.2.8.Darwin-arm64.tar.gz"
-  version "0.2.8"
-  sha256 "54d7a9ee10bdc14dc62210a5dcdd28d841446414b7b5d2bfec7eb85be8b304ac"
-  license all_of: ["PolyForm-Noncommercial-1.0.0", "Apache-2.0"]
+  url "https://github.com/algox2/x2sdk/releases/download/v0.2.10/x2-server-0.2.10.Darwin-arm64.tar.gz"
+  version "0.2.10"
+  sha256 "979e445e017effc647a0f4380396766e46709b82c89d4fdd3c4a464402e06919"
+  license :cannot_represent
 
   depends_on arch: :arm64
   depends_on :macos
@@ -15,6 +15,7 @@ class X2Server < Formula
   depends_on "libxcrypt"
   depends_on "lz4"
   depends_on "openssl@3"
+  depends_on "snappy"
   depends_on "zstd"
 
   def install
@@ -34,15 +35,12 @@ class X2Server < Formula
         ln -sfn x2/data data
         x2sup -temp
 
-      X2 processes share memory through a RAM disk at /Volumes/shm.  Mount it
-      once after each boot, before the first x2sup:
-        disk=$(hdiutil attach -nomount ram://16777216 | awk '{print $1}')
-        diskutil erasevolume HFS+ shm $disk
-        chmod 1777 /Volumes/shm
+      X2 processes share memory through /Volumes/shm, and x2sup creates it
+      if it is not present.
 
-      The X2 server binaries are licensed under PolyForm Noncommercial 1.0.0
-      (#{opt_prefix}/LICENSE-server.md).  Commercial use needs a commercial
-      license from AlgoX2: https://algox2.com/contact
+      The X2 server binaries are licensed under the AlgoX2 Evaluation License 1.0
+      (#{opt_prefix}/LICENSE-server.md).  Use beyond evaluation and testing needs a
+      commercial license from AlgoX2: https://algox2.com/contact
     EOS
   end
 

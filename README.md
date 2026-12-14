@@ -23,13 +23,18 @@ Upgrade to a new release with `brew update && brew upgrade x2-server`.
 
 ## Run
 
-X2 processes share memory through an 8 GiB RAM disk at `/Volumes/shm`.  Mount
-it once after each boot:
+X2 processes share memory through `/Volumes/shm`, and `x2sup` creates it if it is
+not present.  To give it a size of your own, mount it before the first `x2sup`; set
+`gb` to the size in GiB:
 
 ```bash
-disk=$(hdiutil attach -nomount ram://16777216 | awk '{print $1}')
-diskutil erasevolume HFS+ shm $disk
-chmod 1777 /Volumes/shm
+gb=4; disk=$(diskutil image attach --noMount ram://$((gb*2097152))) && newfs_hfs -v shm $disk && diskutil mount nobrowse $disk && chmod 1777 /Volumes/shm
+```
+
+The disk keeps the memory it has used until it is unmounted.  Unmount it with:
+
+```bash
+diskutil eject /Volumes/shm
 ```
 
 The X2 tools run from the root of the release: they read `data`, start
@@ -43,12 +48,16 @@ ln -sfn x2/data data
 x2sup -temp
 ```
 
-`brew info x2-server` prints these steps for the installed version.  The [X2 SDK](https://github.com/algox2/x2sdk) documents the tools.
+`brew info x2-server` prints these steps for the installed version.  The
+[X2 SDK](https://github.com/algox2/x2sdk) documents the tools.
 
 ## License
 
 The formulae in this repository are licensed under the Apache License 2.0
 ([LICENSE](LICENSE)).  The X2 binaries they install are licensed under the
-PolyForm Noncommercial License 1.0.0, in `LICENSE-server.md` of each installed
-formula.  Commercial use needs a commercial license from AlgoX2:
+AlgoX2 Evaluation License 1.0, in `LICENSE-server.md` of each installed
+formula.  Use beyond evaluation and testing needs a commercial license from AlgoX2:
 [algox2.com/contact](https://algox2.com/contact).
+
+x2sdk -publish writes this repository from the X2 SDK release; a change made here
+is replaced by the next release.
