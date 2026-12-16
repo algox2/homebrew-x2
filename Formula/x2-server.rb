@@ -4,9 +4,9 @@
 class X2Server < Formula
   desc "AlgoX2 streaming data platform: server binaries"
   homepage "https://algox2.com"
-  url "https://github.com/algox2/x2sdk/releases/download/v0.2.10/x2-server-0.2.10.Darwin-arm64.tar.gz"
-  version "0.2.10"
-  sha256 "979e445e017effc647a0f4380396766e46709b82c89d4fdd3c4a464402e06919"
+  url "https://github.com/algox2/x2sdk/releases/download/v0.2.14/x2-server-0.2.14.Darwin-arm64.tar.gz"
+  version "0.2.14"
+  sha256 "a573fa040f9215b359cf45beae1534069ed5350014ae31e4a0fdf503667e930a"
   license :cannot_represent
 
   depends_on arch: :arm64
